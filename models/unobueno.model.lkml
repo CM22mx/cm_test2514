@@ -1,6 +1,6 @@
 connection: "thelook"
 
-include: "/views/**/*.view.lkml"
+include: "/views/*.view.lkml"                # include all views in the views/ folder in this include: "/views/**/*.view.lkml"
 
 datagroup: cm_test2514_default_datagroup {
   # sql_trigger: SELECT MAX(id) FROM etl_log;;
@@ -9,10 +9,11 @@ datagroup: cm_test2514_default_datagroup {
 
 persist_with: cm_test2514_default_datagroup
 
-explore: billion_orders {
+explore: billion_orders_good {
+  from: billion_orders
   join: orders {
     type: left_outer
-    sql_on: ${billion_orders.order_id} = ${orders.id} ;;
+    sql_on: ${billion_orders_good.order_id} = ${orders.id} ;;
     relationship: many_to_one
   }
 
